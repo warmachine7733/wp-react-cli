@@ -54,6 +54,13 @@ program
 
     fs.copySync(templateDir, projectPath);
 
+    // npm never publishes .gitignore files, so the template ships it as "gitignore"
+    fs.moveSync(
+      path.join(projectPath, "gitignore"),
+      path.join(projectPath, ".gitignore"),
+      { overwrite: true }
+    );
+
     // Update the package.json with dynamic info (like description)
     const packageJsonPath = path.join(projectPath, "package.json");
     const packageJson = await fs.readJson(packageJsonPath);

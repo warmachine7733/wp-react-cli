@@ -11,10 +11,6 @@ module.exports = {
         loader: "babel-loader",
         include: SRC_DIR,
         exclude: /node_modules/,
-        options: {
-          presets: ["@babel/preset-env", "@babel/preset-react"],
-          plugins: [require.resolve("react-refresh/babel")],
-        },
       },
       {
         test: /\.(ts|tsx)$/,

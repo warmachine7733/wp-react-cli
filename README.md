@@ -1,6 +1,9 @@
 # wp-react-cli  
 A CLI tool to quickly scaffold React apps with Webpack.  
 
+## Requirements
+- Node.js 22.18+ (22.x) or 24.11+
+
 ## Installation 
 Install globally via npm:  
 ```sh
@@ -27,7 +30,18 @@ npm start
 
 Your React app will be available at: http://localhost:4000
 
+## Build for Production
+
+```sh
+npm run build
+
+```
+
+The optimized build is written to the dist folder.
+
 ## Features ✨
+- React 19 and TypeScript 7
+- Webpack 5 dev server with Fast Refresh for `.tsx` and `.jsx`
 - Lightweight Webpack setup
 - Minimal dependencies for faster builds
 - Automatic project structure generation
