@@ -7,6 +7,7 @@ import path from "path";
 import chalk from "chalk";
 import { fileURLToPath } from "url";
 import { exec } from 'child_process';
+import { stampProject, templateHashes, upgrade } from "./upgrade.js";
 
 // Get the current directory of the script
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,6 +67,7 @@ program
     const packageJson = await fs.readJson(packageJsonPath);
     packageJson.description = answers.projectDescription;
     packageJson.name = appName;
+    stampProject(packageJson, templateHashes());
     await fs.writeJson(packageJsonPath, packageJson, { spaces: 2 });
 
     console.log(chalk.green("Project created successfully!"));
@@ -88,5 +90,11 @@ program
       console.log("start the app with" + chalk.green(" `npm start`."));
     });
   });
+
+program
+  .command("upgrade")
+  .description("Upgrade the project in the current folder to the latest template")
+  .option("--dry-run", "show what would change without changing anything")
+  .action((options) => upgrade(options));
 
 program.parse(process.argv);
